@@ -1165,11 +1165,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const modalTitle = tHome.changelogTitle || (isEn ? "Changelog" : "更新日誌");
             const upcomingLabel = tHome.upcomingLabel || (isEn ? "Upcoming" : "未來預定");
             const closeText = isEn ? "Close" : "闔上手札";
+            const formatChangelogLines = (rawText) => {
+                if (!rawText) return '';
+                return rawText.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+                    const cleanLine = line.replace(/^▪\s*/, '');
+                    return `<div class="changelog-line"><span class="changelog-bullet">▪</span><span>${cleanLine}</span></div>`;
+                }).join('');
+            };
             const upcomingText = isEn ? (cData.upcoming_en || cData.upcoming) : (cData.upcoming || cData.upcoming_en);
             const upcomingHTML = upcomingText ? `
                 <div class="changelog-modal-upcoming">
                     <div class="changelog-modal-date">◈ ${upcomingLabel}</div>
-                    <div class="changelog-modal-text">${upcomingText}</div>
+                    <div class="changelog-modal-text">${formatChangelogLines(upcomingText)}</div>
                 </div>
             ` : '';
             const logsHTML = (cData.logs || []).map(item => {
@@ -1177,7 +1184,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return `
                     <div class="changelog-modal-entry">
                         <div class="changelog-modal-date">◈ ${item.date}</div>
-                        <div class="changelog-modal-text">${text}</div>
+                        <div class="changelog-modal-text">${formatChangelogLines(text)}</div>
                     </div>
                 `;
             }).join('');
