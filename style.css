@@ -457,9 +457,19 @@ nav, .sub-nav {
     color: var(--color-main-text);
     font-size: 0.9em;
     padding-left: 18px;           /* 對齊上方「◈ 」後面的第一個字 */
-    line-height: 1.6;             /* 行高從 1.8 收斂到緊湊舒服的 1.6 */
+    line-height: 1.6;
     letter-spacing: 0.5px;
-    white-space: pre-line;        /* 只讓內文自己支援 \n 換行 */
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.changelog-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;                     /* ▪ 與後方文字的固定間距 */
+}
+.changelog-bullet {
+    flex-shrink: 0;               /* 保護 ▪ 永遠不變形，讓換行文字 100% 懸掛對齊！ */
 }
 /* ─── 首頁三階配色小條目 (◈ 聯絡信箱 / ◈ 驗證資訊) ─── */
 .home-meta-label {
@@ -2005,12 +2015,13 @@ nav, .sub-nav {
 }
 /* 左側：無框禪意目錄 */
 .wv-regions-sidebar {
-    width: 150px;
+    width: max-content;      /* 關鍵！讓目錄欄依最長國名自動舒展，不再硬卡 150px */
+    min-width: 155px;        /* 保持原本優雅的最小寬度基準 */
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
     gap: 22px;
-    padding: 8px 14px 8px 4px;
+    padding: 8px 18px 8px 4px;
     border-right: 1px dotted var(--color-border);
 }
 .wv-sidebar-group {
@@ -2024,6 +2035,7 @@ nav, .sub-nav {
     letter-spacing: 1.5px;
     font-weight: bold;
     margin-bottom: 2px;
+    white-space: nowrap;     /* 保護英文模式下的 ◈ The South 等標題也絕不換行 */
 }
 .wv-sidebar-list {
     display: flex;
@@ -2043,6 +2055,7 @@ nav, .sub-nav {
     opacity: 0.65;
     cursor: pointer;
     letter-spacing: 0.8px;
+    white-space: nowrap;     /* 關鍵保護罩！強制〔 Nemses 〕與〔 Elenveka 〕永遠乖乖待在同一行！ */
     transition: all 0.25s ease;
 }
 .wv-sidebar-kingdom-btn:hover {
